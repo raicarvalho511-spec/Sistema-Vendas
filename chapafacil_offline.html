@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChapaFácil — Caixa, Insumos e Lucros (100% Offline)</title>
+  <style>
+    /* Paletas standalone: ativadas automaticamente quando o arquivo HTML for aberto fora do painel (Área de Trabalho / celular / offline) */
+    html[data-standalone="light"] {
+      --background: #f4f6f9;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #dce3ec;
+      --card-border: #dce3ec;
+      --foreground: #0f172a;
+      --muted-foreground: #5b687c;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2f7;
+      --secondary-foreground: #1e293b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #ea580c;
+      --chart-4: #4f46e5;
+      --chart-5: #0891b2;
+      --chart-6: #ca8a04;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    html[data-standalone="dark"] {
+      --background: #0d1117;
+      --content: #161b22;
+      --card: #161b22;
+      --sidebar: #161b22;
+      --border: #2d3543;
+      --card-border: #2d3543;
+      --foreground: #f0f6fc;
+      --muted-foreground: #9aa7b8;
+      --placeholder: #6e7681;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --accent: #1f2d3d;
+      --link: #58a6ff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f85149;
+      --chart-1: #38bdf8;
+      --chart-2: #2dd4bf;
+      --chart-3: #fb923c;
+      --chart-4: #f59e0b;
+      --chart-5: #34d399;
+      --chart-6: #60a5fa;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Reset & Base (100% offline, zero CDN) */
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    button { text-transform: none; }
+    table { border-collapse: collapse; border-color: inherit; text-indent: 0; }
+    svg { display: block; }
+
+    /* Layout & Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .left-0 { left: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .right-4 { right: 1rem; }
+    .z-50 { z-index: 50; }
+
+    /* Flex & Grid */
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Gaps & Spacing */
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+
+    /* Padding */
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-2 { padding-right: 0.5rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pl-3 { padding-left: 0.75rem; }
+    .\!py-1\.5 { padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }
+
+    /* Sizing */
+    .w-2 { width: 0.5rem; }
+    .w-3 { width: 0.75rem; }
+    .w-5 { width: 1.25rem; }
+    .w-7 { width: 1.75rem; }
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-full { width: 100%; }
+    .\!w-20 { width: 5rem !important; }
+    .\!w-44 { width: 11rem !important; }
+    .\!w-auto { width: auto !important; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-7 { height: 1.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[170px\] { min-width: 170px; }
+    .min-w-\[180px\] { min-width: 180px; }
+    .min-w-\[480px\] { min-width: 480px; }
+    .max-w-\[180px\] { max-width: 180px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-h-44 { max-height: 11rem; }
+    .max-h-56 { max-height: 14rem; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .\!text-xs { font-size: 0.75rem !important; line-height: 1rem !important; }
+    .\!text-sm { font-size: 0.875rem !important; line-height: 1.25rem !important; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+
+    /* Borders, Radius, Overflow, Shadows */
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-collapse { border-collapse: collapse; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.15); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.15); }
+
+    /* Semantic Theme Bindings */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .divide-\[var\(--border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    /* Interactivity */
+    .cursor-pointer { cursor: pointer; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:max-w-xs { max-width: 20rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+
+    /* App Specific Visual Styling */
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .card-green {
+      background-color: color-mix(in srgb, var(--success) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--success) 32%, var(--border));
+    }
+    .card-red {
+      background-color: color-mix(in srgb, var(--error) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--error) 32%, var(--border));
+    }
+    .card-amber {
+      background-color: color-mix(in srgb, var(--warning) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--warning) 34%, var(--border));
+    }
+    .card-blue {
+      background-color: color-mix(in srgb, var(--chart-1) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--chart-1) 32%, var(--border));
+    }
+    .card-teal {
+      background-color: color-mix(in srgb, var(--chart-2) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--chart-2) 32%, var(--border));
+    }
+    .card-indigo {
+      background-color: color-mix(in srgb, var(--chart-4) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--chart-4) 30%, var(--border));
+    }
+    .card-neutral {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .badge-green { background-color: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
+    .badge-red { background-color: color-mix(in srgb, var(--error) 20%, transparent); color: var(--error); }
+    .badge-amber { background-color: color-mix(in srgb, var(--warning) 22%, transparent); color: var(--warning); }
+    .badge-blue { background-color: color-mix(in srgb, var(--chart-1) 20%, transparent); color: var(--chart-1); }
+    .badge-teal { background-color: color-mix(in srgb, var(--chart-2) 20%, transparent); color: var(--chart-2); }
+    .badge-indigo { background-color: color-mix(in srgb, var(--chart-4) 20%, transparent); color: var(--chart-4); }
+
+    .pill-pos { background-color: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+    .pill-neg { background-color: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error); }
+    .pill-warn { background-color: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning); }
+    .pill-primary { background-color: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1); }
+    .pill-teal { background-color: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2); }
+    .surface-subtle { background-color: color-mix(in srgb, var(--foreground) 4%, transparent); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-success {
+      background-color: var(--success);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-success:active { transform: scale(0.99); }
+
+    .btn-danger {
+      background-color: var(--error);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-danger:hover { opacity: 0.92; }
+    .btn-danger:active { transform: scale(0.99); }
+
+    .btn-amber {
+      background-color: var(--warning);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-amber:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease;
+    }
+    .btn-secondary:hover { opacity: 0.88; }
+
+    .input-field {
+      background-color: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-field:focus { border-color: var(--primary); }
+
+    .tab-btn {
+      color: var(--muted-foreground);
+      border-radius: 0.625rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .tab-btn.active-overview { background-color: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); font-weight: 600; }
+    .tab-btn.active-cashier { background-color: color-mix(in srgb, var(--chart-1) 16%, transparent); color: var(--chart-1); font-weight: 600; }
+    .tab-btn.active-ingredients { background-color: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); font-weight: 600; }
+    .tab-btn.active-ranking { background-color: color-mix(in srgb, var(--chart-4) 18%, transparent); color: var(--chart-4); font-weight: 600; }
+    .tab-btn.active-guide { background-color: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2); font-weight: 600; }
+
+    .modal-backdrop {
+      background-color: color-mix(in srgb, var(--background) 72%, black 28%);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen">
+  <div id="app" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Colorful Intuitive Header -->
+    <header class="card-neutral rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm" style="background:var(--warning); color:var(--primary-foreground);" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11h16a1 1 0 0 1 1 1v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-1a1 1 0 0 1 1-1Z"/>
+            <path d="M5 11a7 7 0 0 1 14 0"/>
+            <path d="M3 15h18"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="shop-title" class="text-base sm:text-lg font-bold tracking-tight truncate">ChapaFácil — Caixa &amp; Lucros</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Verde = Entradas/Lucro • Vermelho = Saídas/Negativo • Âmbar = Insumos • Azul = Caixa</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-quick-sale" type="button" class="btn-success px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+          <span>+ Nova Venda</span>
+        </button>
+        <button id="btn-quick-expense" type="button" class="btn-danger px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+          <span>- Registrar Gasto</span>
+        </button>
+        <button id="btn-settings-modal" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium cursor-pointer" title="Ajustes, Backup e Zerar">
+          Ajustes / Backup
+        </button>
+        <button id="btn-standalone-theme" type="button" class="hidden btn-secondary px-3 py-2 rounded-lg text-xs font-medium cursor-pointer" title="Alternar tema Claro ou Escuro">
+          Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Colorful Pill Navigation -->
+    <nav class="card-neutral rounded-xl p-1.5 flex items-center gap-1 overflow-x-auto tab-scroll" role="tablist" aria-label="Seções do aplicativo">
+      <button type="button" role="tab" data-tab="overview" class="tab-btn active-overview px-3 py-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--success)"></span>
+        Visão Geral &amp; Lucros
+      </button>
+      <button type="button" role="tab" data-tab="cashier" class="tab-btn px-3 py-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--chart-1)"></span>
+        Caixa &amp; Lançamentos
+      </button>
+      <button type="button" role="tab" data-tab="ingredients" class="tab-btn px-3 py-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--warning)"></span>
+        Insumos &amp; Ingredientes
+      </button>
+      <button type="button" role="tab" data-tab="ranking" class="tab-btn px-3 py-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--chart-4)"></span>
+        Cardápio, Ranking &amp; Preços
+      </button>
+      <button type="button" role="tab" data-tab="guide" class="tab-btn px-3 py-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--chart-2)"></span>
+        Guia do Iniciante
+      </button>
+    </nav>
+
+    <!-- Dynamic Alerts Banner -->
+    <div id="alerts-strip" class="hidden space-y-2"></div>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="space-y-4 min-w-0"></main>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop">
+    <div id="modal-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <h2 id="modal-title" class="text-sm sm:text-base font-semibold"></h2>
+        <button id="modal-close" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-1 text-sm cursor-pointer" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modal-body" class="p-4 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg text-xs font-semibold"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'chapafacil_lanchonete_v2_clean';
+
+      const fmtBRL = (val) => {
+        const num = Number(val) || 0;
+        const abs = Math.abs(num).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return num < -0.004 ? `-R$ ${abs}` : `R$ ${abs}`;
+      };
+
+      const fmtPct = (val) => {
+        const num = Number(val) || 0;
+        return `${num.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+      };
+
+      const fmtNum = (val, dec = 2) => {
+        const num = Number(val) || 0;
+        return num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+      };
+
+      const esc = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const todayISO = () => {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      };
+
+      const offsetISO = (daysAgo) => {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      };
+
+      const shortDateBR = (iso) => {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}`;
+      };
+
+      const weekdayShort = (iso) => {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][dt.getDay()];
+      };
+
+      const uid = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+
+      function buildEmptyState() {
+        return {
+          shopName: 'Minha Lanchonete',
+          openingCash: 0,
+          targetMarginPct: 60,
+          weeklyFixedGoal: 0,
+          deductStockOnSale: true,
+          ingredients: [],
+          products: [],
+          transactions: []
+        };
+      }
+
+      function buildDemoState() {
+        const ingredients = [
+          { id: 'ing_pao', name: 'Pão de Brioche', unit: 'un', packQty: 12, packCost: 21.60, stock: 34, minStock: 15, category: 'Pães' },
+          { id: 'ing_carne', name: 'Carne Bovina (Blend)', unit: 'g', packQty: 1000, packCost: 38.00, stock: 3200, minStock: 1500, category: 'Proteínas' },
+          { id: 'ing_bacon', name: 'Bacon Fatiado', unit: 'g', packQty: 1000, packCost: 44.00, stock: 420, minStock: 500, category: 'Proteínas' },
+          { id: 'ing_queijo', name: 'Queijo Cheddar / Prato', unit: 'g', packQty: 1000, packCost: 46.00, stock: 850, minStock: 400, category: 'Frios' },
+          { id: 'ing_salada', name: 'Alface, Tomate e Cebola', unit: 'un', packQty: 10, packCost: 14.00, stock: 16, minStock: 8, category: 'Hortifruti' },
+          { id: 'ing_batata', name: 'Batata Pré-Frita', unit: 'g', packQty: 2000, packCost: 34.00, stock: 1400, minStock: 1000, category: 'Acompanhamentos' },
+          { id: 'ing_refri', name: 'Refrigerante Lata 350ml', unit: 'un', packQty: 12, packCost: 33.60, stock: 19, minStock: 12, category: 'Bebidas' },
+          { id: 'ing_emb', name: 'Embalagem + Guardanapo', unit: 'un', packQty: 50, packCost: 32.50, stock: 40, minStock: 25, category: 'Embalagens' }
+        ];
+        const products = [
+          { id: 'prod_xburguer', name: 'X-Burguer Clássico', category: 'Lanches', price: 22.00, recipe: [{ ingredientId: 'ing_pao', qty: 1 }, { ingredientId: 'ing_carne', qty: 150 }, { ingredientId: 'ing_queijo', qty: 40 }, { ingredientId: 'ing_emb', qty: 1 }] },
+          { id: 'prod_xsalada', name: 'X-Salada Especial', category: 'Lanches', price: 25.00, recipe: [{ ingredientId: 'ing_pao', qty: 1 }, { ingredientId: 'ing_carne', qty: 150 }, { ingredientId: 'ing_queijo', qty: 40 }, { ingredientId: 'ing_salada', qty: 1 }, { ingredientId: 'ing_emb', qty: 1 }] },
+          { id: 'prod_xbacon', name: 'X-Bacon Duplo', category: 'Lanches', price: 27.00, recipe: [{ ingredientId: 'ing_pao', qty: 1 }, { ingredientId: 'ing_carne', qty: 300 }, { ingredientId: 'ing_bacon', qty: 70 }, { ingredientId: 'ing_queijo', qty: 60 }, { ingredientId: 'ing_emb', qty: 1 }] },
+          { id: 'prod_batata', name: 'Porção de Batata (300g)', category: 'Porções', price: 18.00, recipe: [{ ingredientId: 'ing_batata', qty: 300 }, { ingredientId: 'ing_emb', qty: 1 }] },
+          { id: 'prod_refri', name: 'Refrigerante Lata', category: 'Bebidas', price: 7.00, recipe: [{ ingredientId: 'ing_refri', qty: 1 }] }
+        ];
+        const transactions = [
+          { id: 'tx_1', date: offsetISO(3), type: 'in', category: 'Venda de Lanches', payment: 'Pix', description: 'Vendas do dia', amount: 147.00, costType: 'variavel', items: [{ productId: 'prod_xsalada', name: 'X-Salada Especial', qty: 3, unitPrice: 25, unitCost: 11.40 }, { productId: 'prod_xbacon', name: 'X-Bacon Duplo', qty: 2, unitPrice: 27, unitCost: 19.74 }, { productId: 'prod_batata', name: 'Porção de Batata (300g)', qty: 1, unitPrice: 18, unitCost: 5.75 }] },
+          { id: 'tx_2', date: offsetISO(2), type: 'out', category: 'Insumos / Ingredientes', payment: 'Pix', description: 'Compra atacadão', amount: 245.00, costType: 'variavel' },
+          { id: 'tx_3', date: offsetISO(2), type: 'in', category: 'Venda de Lanches', payment: 'Dinheiro', description: 'Balcão', amount: 94.00, costType: 'variavel', items: [{ productId: 'prod_xburguer', name: 'X-Burguer Clássico', qty: 3, unitPrice: 22, unitCost: 9.99 }, { productId: 'prod_refri', name: 'Refrigerante Lata', qty: 4, unitPrice: 7, unitCost: 2.80 }] },
+          { id: 'tx_4', date: todayISO(), type: 'in', category: 'Venda de Lanches', payment: 'Pix', description: 'Pedidos hoje', amount: 120.00, costType: 'variavel', items: [{ productId: 'prod_xsalada', name: 'X-Salada Especial', qty: 3, unitPrice: 25, unitCost: 11.40 }, { productId: 'prod_batata', name: 'Porção de Batata (300g)', qty: 2, unitPrice: 18, unitCost: 5.75 }, { productId: 'prod_refri', name: 'Refrigerante Lata', qty: 1, unitPrice: 7, unitCost: 2.80 }] }
+        ];
+        return {
+          shopName: 'Lanchonete Exemplo',
+          openingCash: 150.00,
+          targetMarginPct: 60,
+          weeklyFixedGoal: 400.00,
+          deductStockOnSale: true,
+          ingredients,
+          products,
+          transactions
+        };
+      }
+
+      let state = loadState();
+      let ui = {
+        activeTab: 'overview',
+        period: '7d',
+        selectedDate: todayISO(),
+        txFilterType: 'all',
+        txSearch: '',
+        rankSort: 'qty',
+        ingSearch: '',
+        cart: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.ingredients) && Array.isArray(parsed.products) && Array.isArray(parsed.transactions)) {
+              return parsed;
+            }
+          }
+        } catch (e) { /* storage unavailable */ }
+        return buildEmptyState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* ignore */ }
+      }
+
+      function showToast(msg, tone = 'success') {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.borderColor = tone === 'error' ? 'var(--error)' : tone === 'warn' ? 'var(--warning)' : 'var(--success)';
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function getIngredientUnitCost(ing) {
+        if (!ing || !ing.packQty || ing.packQty <= 0) return 0;
+        return (Number(ing.packCost) || 0) / Number(ing.packQty);
+      }
+
+      function getProductCost(prod) {
+        if (!prod) return 0;
+        if (!Array.isArray(prod.recipe) || prod.recipe.length === 0) {
+          return Number(prod.manualCost) || 0;
+        }
+        return prod.recipe.reduce((sum, item) => {
+          const ing = state.ingredients.find((i) => i.id === item.ingredientId);
+          return sum + getIngredientUnitCost(ing) * (Number(item.qty) || 0);
+        }, 0);
+      }
+
+      function getSuggestedPrice(cost, marginPct) {
+        const m = Math.min(90, Math.max(10, Number(marginPct) || 60));
+        if (cost <= 0) return 0;
+        const raw = cost / (1 - m / 100);
+        return Math.ceil(raw * 2) / 2;
+      }
+
+      function filterTransactionsByPeriod(txs, period, refDate) {
+        if (period === 'all') return txs;
+        const [ry, rm, rd] = refDate.split('-').map(Number);
+        const end = new Date(ry, rm - 1, rd, 23, 59, 59);
+        const start = new Date(ry, rm - 1, rd, 0, 0, 0);
+        if (period === '7d') start.setDate(start.getDate() - 6);
+        if (period === '30d') start.setDate(start.getDate() - 29);
+
+        return txs.filter((tx) => {
+          const [y, m, d] = tx.date.split('-').map(Number);
+          const dt = new Date(y, m - 1, d, 12, 0, 0);
+          return dt >= start && dt <= end;
+        });
+      }
+
+      function computeCashRegister() {
+        let totalIn = 0;
+        let totalOut = 0;
+        const byMethod = { Dinheiro: 0, Pix: 0, Cartão: 0, 'App/Delivery': 0 };
+
+        state.transactions.forEach((tx) => {
+          const amt = Number(tx.amount) || 0;
+          const m = byMethod.hasOwnProperty(tx.payment) ? tx.payment : 'Dinheiro';
+          if (tx.type === 'in') {
+            totalIn += amt;
+            byMethod[m] += amt;
+          } else {
+            totalOut += amt;
+            byMethod[m] -= amt;
+          }
+        });
+
+        const cashDrawer = (Number(state.openingCash) || 0) + byMethod.Dinheiro;
+        const totalBalance = (Number(state.openingCash) || 0) + totalIn - totalOut;
+        return { totalIn, totalOut, byMethod, cashDrawer, totalBalance };
+      }
+
+      function computePeriodSummary(txs) {
+        let entries = 0;
+        let exits = 0;
+        let salesCount = 0;
+        let cmvTotal = 0;
+        let fixedCosts = 0;
+        let variableCosts = 0;
+
+        txs.forEach((tx) => {
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'in') {
+            entries += amt;
+            if (tx.category === 'Venda de Lanches' || tx.category === 'Venda Avulsa' || (tx.items && tx.items.length)) {
+              salesCount += 1;
+            }
+            if (Array.isArray(tx.items)) {
+              tx.items.forEach((it) => {
+                const prod = state.products.find((p) => p.id === it.productId);
+                const c = prod ? getProductCost(prod) : (Number(it.unitCost) || 0);
+                cmvTotal += c * (Number(it.qty) || 0);
+              });
+            }
+          } else {
+            exits += amt;
+            if (tx.costType === 'fixo') fixedCosts += amt;
+            else variableCosts += amt;
+          }
+        });
+
+        const netProfit = entries - exits;
+        const grossProfit = entries - cmvTotal;
+        const avgTicket = salesCount > 0 ? entries / salesCount : 0;
+        const cmvPct = entries > 0 ? (cmvTotal / entries) * 100 : 0;
+        const profitMarginPct = entries > 0 ? (netProfit / entries) * 100 : 0;
+
+        return {
+          entries, exits, netProfit, grossProfit, salesCount,
+          avgTicket, cmvTotal, cmvPct, profitMarginPct, fixedCosts, variableCosts
+        };
+      }
+
+      function computeDailySeries(daysCount, refDate) {
+        const [ry, rm, rd] = refDate.split('-').map(Number);
+        const series = [];
+        for (let i = daysCount - 1; i >= 0; i--) {
+          const d = new Date(ry, rm - 1, rd);
+          d.setDate(d.getDate() - i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const dayTxs = state.transactions.filter((t) => t.date === iso);
+          const s = computePeriodSummary(dayTxs);
+          series.push({
+            date: iso,
+            label: `${weekdayShort(iso)} ${shortDateBR(iso)}`,
+            shortLabel: weekdayShort(iso),
+            entries: s.entries,
+            exits: s.exits,
+            profit: s.netProfit
+          });
+        }
+        return series;
+      }
+
+      function computeProductRanking(txs) {
+        const map = {};
+        state.products.forEach((p) => {
+          const cost = getProductCost(p);
+          const unitProfit = p.price - cost;
+          const marginPct = p.price > 0 ? (unitProfit / p.price) * 100 : 0;
+          map[p.id] = {
+            id: p.id, name: p.name, category: p.category,
+            price: Number(p.price) || 0, cost, unitProfit, marginPct,
+            suggestedPrice: getSuggestedPrice(cost, state.targetMarginPct),
+            qtySold: 0, revenue: 0, totalProfit: 0
+          };
+        });
+
+        txs.forEach((tx) => {
+          if (tx.type === 'in' && Array.isArray(tx.items)) {
+            tx.items.forEach((it) => {
+              const entry = map[it.productId];
+              const q = Number(it.qty) || 0;
+              const up = Number(it.unitPrice) || 0;
+              if (entry) {
+                entry.qtySold += q;
+                entry.revenue += q * up;
+                entry.totalProfit += q * (up - entry.cost);
+              }
+            });
+          }
+        });
+
+        return Object.values(map);
+      }
+
+      function renderAlerts() {
+        const container = document.getElementById('alerts-strip');
+        const alerts = [];
+
+        const todayTxs = filterTransactionsByPeriod(state.transactions, 'today', todayISO());
+        const todaySum = computePeriodSummary(todayTxs);
+        if (todaySum.netProfit < 0) {
+          alerts.push({
+            tone: 'neg',
+            text: `Hoje o saldo está negativo em ${fmtBRL(todaySum.netProfit)} (entradas ${fmtBRL(todaySum.entries)} vs saídas ${fmtBRL(todaySum.exits)}).`
+          });
+        }
+
+        const lowStock = state.ingredients.filter((i) => Number(i.stock) <= Number(i.minStock));
+        if (lowStock.length > 0) {
+          const names = lowStock.slice(0, 3).map((i) => i.name).join(', ');
+          alerts.push({
+            tone: 'warn',
+            text: `Estoque baixo em ${lowStock.length} insumo(s): ${names}${lowStock.length > 3 ? '...' : ''}.`
+          });
+        }
+
+        const lowMarginProds = state.products.filter((p) => {
+          const c = getProductCost(p);
+          const m = p.price > 0 ? ((p.price - c) / p.price) * 100 : 0;
+          return c > 0 && m < 35;
+        });
+        if (lowMarginProds.length > 0) {
+          alerts.push({
+            tone: 'warn',
+            text: `${lowMarginProds.length} lanche(s) com margem abaixo de 35% (${lowMarginProds.map((p) => p.name).join(', ')}) — revise o preço na aba Ranking.`
+          });
+        }
+
+        if (alerts.length === 0) {
+          container.classList.add('hidden');
+          container.innerHTML = '';
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = alerts.map((a) => `
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold ${a.tone === 'neg' ? 'card-red' : 'card-amber'}" style="color:${a.tone === 'neg' ? 'var(--error)' : 'var(--warning)'}">
+            <span>${a.tone === 'neg' ? 'Saldo Negativo:' : 'Atenção:'} ${esc(a.text)}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderWeeklyChartSVG(series) {
+        const hasAnyData = series.some((d) => d.entries > 0 || d.exits > 0 || d.profit !== 0);
+        const width = 680;
+        const height = 240;
+        const padL = 56;
+        const padR = 16;
+        const padT = 18;
+        const padB = 34;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+
+        let maxVal = 50;
+        let minVal = 0;
+        series.forEach((d) => {
+          maxVal = Math.max(maxVal, d.entries, d.exits, d.profit);
+          minVal = Math.min(minVal, d.profit);
+        });
+        maxVal = Math.ceil((maxVal * 1.15) / 50) * 50;
+        minVal = minVal < 0 ? Math.floor((minVal * 1.2) / 50) * 50 : 0;
+        const range = maxVal - minVal || 100;
+        const yOf = (v) => padT + ((maxVal - v) / range) * plotH;
+        const zeroY = yOf(0);
+
+        const ticks = 4;
+        let gridLines = '';
+        for (let i = 0; i <= ticks; i++) {
+          const val = maxVal - (range * i) / ticks;
+          const y = yOf(val);
+          gridLines += `
+            <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="${Math.abs(val) < 1 ? '0' : '3,3'}" stroke-width="${Math.abs(val) < 1 ? '1.5' : '1'}" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12" class="num">${val < 0 ? '-' : ''}R$${Math.abs(Math.round(val))}</text>
+          `;
+        }
+
+        const slotW = plotW / series.length;
+        const barW = Math.min(18, Math.max(8, slotW * 0.22));
+        let bars = '';
+        let labels = '';
+
+        series.forEach((d, idx) => {
+          const cx = padL + idx * slotW + slotW / 2;
+          const eY = yOf(d.entries);
+          const eH = Math.max(0, zeroY - eY);
+          const xY = yOf(d.exits);
+          const xH = Math.max(0, zeroY - xY);
+          const pPos = d.profit >= 0;
+          const pY = pPos ? yOf(d.profit) : zeroY;
+          const pH = d.profit === 0 ? 0 : Math.max(3, Math.abs(yOf(d.profit) - zeroY));
+
+          bars += `
+            <g>
+              <title>${esc(d.label)}\nEntradas: ${fmtBRL(d.entries)}\nSaídas: ${fmtBRL(d.exits)}\nResultado: ${fmtBRL(d.profit)}</title>
+              <rect x="${cx - barW * 1.55}" y="${eY}" width="${barW}" height="${eH}" rx="3" fill="var(--chart-1)" opacity="0.9" />
+              <rect x="${cx - barW * 0.45}" y="${xY}" width="${barW}" height="${xH}" rx="3" fill="var(--warning)" opacity="0.9" />
+              <rect x="${cx + barW * 0.65}" y="${pY}" width="${barW}" height="${pH}" rx="3" fill="${pPos ? 'var(--success)' : 'var(--error)'}" />
+            </g>
+          `;
+          labels += `
+            <text x="${cx}" y="${height - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${esc(d.shortLabel)} ${shortDateBR(d.date).slice(0, 2)}</text>
+          `;
+        });
+
+        return `
+          <div class="w-full overflow-x-auto relative">
+            <svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[480px] h-auto" role="img" aria-label="Gráfico semanal de entradas, saídas e lucro líquido">
+              ${gridLines}
+              <line x1="${padL}" y1="${zeroY}" x2="${width - padR}" y2="${zeroY}" stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.2" />
+              ${bars}
+              ${labels}
+              ${!hasAnyData ? `<text x="${(padL + width - padR) / 2}" y="${padT + plotH / 2}" text-anchor="middle" fill="var(--muted-foreground)" font-size="13">Lance sua primeira venda ou gasto — o gráfico atualiza automaticamente</text>` : ''}
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-2">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--chart-1)"></span>Entradas (Vendas)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--warning)"></span>Saídas (Gastos)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--success)"></span>Lucro (+)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:var(--error)"></span>Prejuízo (-)</span>
+          </div>
+        `;
+      }
+
+      function renderPeriodBar() {
+        return `
+          <section class="flex flex-wrap items-center justify-between gap-3 card-neutral rounded-xl p-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'today', label: 'Hoje (Diário)' },
+                { id: '7d', label: 'Semanal (7 dias)' },
+                { id: '30d', label: '30 dias' },
+                { id: 'all', label: 'Tudo' }
+              ].map((p) => `
+                <button type="button" data-period="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ui.period === p.id ? 'btn-primary' : 'btn-secondary'}">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="ref-date" class="text-[var(--muted-foreground)]">Data base:</label>
+              <input id="ref-date" type="date" value="${esc(ui.selectedDate)}" class="input-field !w-auto !py-1.5 !text-xs" />
+            </div>
+          </section>
+        `;
+      }
+
+      function renderOnboardingStrip() {
+        const isFresh = state.ingredients.length === 0 && state.products.length === 0 && state.transactions.length === 0;
+        if (!isFresh) return '';
+        return `
+          <section class="card-blue rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold" style="color:var(--chart-1)">Tudo zerado e pronto para começar!</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Coloque seus dados nos 4 passos abaixo — o caixa, os lucros e o ranking atualizam automaticamente a cada lançamento (funciona 100% offline).</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <button type="button" id="ob-cash" class="card-blue rounded-xl p-3 text-left cursor-pointer hover:opacity-90 transition">
+                <div class="text-xs font-bold" style="color:var(--chart-1)">1. Abrir o Caixa</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Colocar o valor de troco inicial</div>
+              </button>
+              <button type="button" id="ob-ing" class="card-amber rounded-xl p-3 text-left cursor-pointer hover:opacity-90 transition">
+                <div class="text-xs font-bold" style="color:var(--warning)">2. Cadastrar Insumos</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Pão, carne, queijo, embalagem e valores</div>
+              </button>
+              <button type="button" id="ob-prod" class="card-indigo rounded-xl p-3 text-left cursor-pointer hover:opacity-90 transition">
+                <div class="text-xs font-bold" style="color:var(--chart-4)">3. Cadastrar Lanches</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Monte o cardápio e calcule o custo</div>
+              </button>
+              <button type="button" id="ob-sale" class="card-green rounded-xl p-3 text-left cursor-pointer hover:opacity-90 transition">
+                <div class="text-xs font-bold" style="color:var(--success)">4. Lançar Venda ou Gasto</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Registre entradas e saídas do dia</div>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderOverview() {
+        const periodTxs = filterTransactionsByPeriod(state.transactions, ui.period, ui.selectedDate);
+        const sum = computePeriodSummary(periodTxs);
+        const cash = computeCashRegister();
+        const daily7 = computeDailySeries(7, ui.selectedDate);
+        const todaySum = computePeriodSummary(filterTransactionsByPeriod(state.transactions, 'today', ui.selectedDate));
+        const weekSum = computePeriodSummary(filterTransactionsByPeriod(state.transactions, '7d', ui.selectedDate));
+
+        const avgUnitMargin = state.products.length > 0
+          ? state.products.reduce((acc, p) => acc + Math.max(0, p.price - getProductCost(p)), 0) / state.products.length
+          : 0;
+        const baseWeekly = Number(state.weeklyFixedGoal) || 0;
+        const periodGoal = ui.period === 'today'
+          ? Math.max(sum.exits, baseWeekly / 7)
+          : ui.period === '30d'
+            ? Math.max(sum.exits, (baseWeekly / 7) * 30)
+            : Math.max(sum.exits, baseWeekly);
+        const breakEvenUnits = avgUnitMargin > 0 && periodGoal > 0 ? Math.ceil(periodGoal / avgUnitMargin) : 0;
+        const progressPct = periodGoal > 0 ? Math.min(100, Math.max(0, (sum.entries / periodGoal) * 100)) : 0;
+        const missingToBreakEven = Math.max(0, sum.exits - sum.entries);
+        const emergencyReserve = sum.netProfit > 0 ? sum.netProfit * 0.2 : 0;
+        const safeWithdraw = sum.netProfit > 0 ? sum.netProfit * 0.8 : 0;
+
+        const periodLabel = ui.period === 'today'
+          ? `Hoje (${shortDateBR(ui.selectedDate)})`
+          : ui.period === '7d'
+            ? 'Semanal (7 dias)'
+            : ui.period === '30d'
+              ? '30 dias'
+              : 'Todo o histórico';
+
+        const cmvStatus = sum.entries === 0
+          ? { label: 'Aguardando vendas', cls: 'pill-primary' }
+          : sum.cmvPct <= 35
+            ? { label: 'Saudável (≤35%)', cls: 'pill-pos' }
+            : sum.cmvPct <= 45
+              ? { label: 'Atenção (36–45%)', cls: 'pill-warn' }
+              : { label: 'Alto (>45%)', cls: 'pill-neg' };
+
+        const profitCardClass = sum.netProfit > 0 ? 'card-green' : sum.netProfit < 0 ? 'card-red' : 'card-neutral';
+
+        return `
+          ${renderOnboardingStrip()}
+          ${renderPeriodBar()}
+
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="${profitCardClass} rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-[var(--muted-foreground)]">Lucro (${esc(periodLabel)})</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${sum.netProfit > 0 ? 'pill-pos' : sum.netProfit < 0 ? 'pill-neg' : 'surface-subtle text-[var(--muted-foreground)]'}">
+                  ${sum.netProfit > 0 ? 'No Azul' : sum.netProfit < 0 ? 'Negativo' : 'Zerado'}
+                </span>
+              </div>
+              <div class="text-2xl font-extrabold num" style="color:${sum.netProfit > 0 ? 'var(--success)' : sum.netProfit < 0 ? 'var(--error)' : 'var(--foreground)'}">
+                ${fmtBRL(sum.netProfit)}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                ${sum.netProfit < 0
+                  ? `Faltam <strong class="text-[var(--foreground)] num">${fmtBRL(missingToBreakEven)}</strong> em vendas para zerar.`
+                  : sum.entries > 0
+                    ? `Margem líquida de <strong class="text-[var(--foreground)] num">${fmtPct(sum.profitMarginPct)}</strong>.`
+                    : 'Entradas menos saídas do período.'}
+              </p>
+            </div>
+
+            <div class="card-green rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold" style="color:var(--success)">Entradas (Vendas)</span>
+                <span class="pill-pos px-2 py-0.5 rounded-full text-xs font-bold num">${sum.salesCount} ped.</span>
+              </div>
+              <div class="text-2xl font-extrabold num" style="color:var(--success)">${fmtBRL(sum.entries)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Ticket médio: <strong class="text-[var(--foreground)] num">${fmtBRL(sum.avgTicket)}</strong>
+              </p>
+            </div>
+
+            <div class="card-red rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold" style="color:var(--error)">Saídas &amp; Gastos</span>
+                <span class="pill-neg px-2 py-0.5 rounded-full text-xs font-bold">Despesas</span>
+              </div>
+              <div class="text-2xl font-extrabold num" style="color:var(--error)">${fmtBRL(sum.exits)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">
+                Fixos: ${fmtBRL(sum.fixedCosts)} • Var.: ${fmtBRL(sum.variableCosts)}
+              </p>
+            </div>
+
+            <div class="card-blue rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold" style="color:var(--chart-1)">Caixa da Lanchonete</span>
+                <button type="button" id="btn-edit-opening" class="pill-primary px-2 py-0.5 rounded-full text-xs font-bold cursor-pointer">Troco</button>
+              </div>
+              <div class="text-2xl font-extrabold num" style="color:${cash.totalBalance >= 0 ? 'var(--chart-1)' : 'var(--error)'}">
+                ${fmtBRL(cash.totalBalance)}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] num">
+                Gaveta (Dinheiro): <strong class="text-[var(--foreground)]">${fmtBRL(cash.cashDrawer)}</strong>
+              </p>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 card-neutral rounded-2xl p-4 space-y-3">
+              <div>
+                <h2 class="text-sm font-bold">Gráfico Semanal — Entradas, Saídas e Lucro/Prejuízo</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Barras verdes sobem (lucro); barras vermelhas descem abaixo de zero (negativo)</p>
+              </div>
+              ${renderWeeklyChartSVG(daily7)}
+            </div>
+
+            <div class="card-neutral rounded-2xl p-4 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold">Termômetro do Lucro</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Resumo para quem está começando</p>
+                </div>
+                <span class="badge-teal px-2 py-1 rounded-lg text-xs font-bold">Auto</span>
+              </div>
+
+              <div class="card-amber rounded-xl p-3 space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold" style="color:var(--warning)">CMV (Custo dos Insumos)</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${cmvStatus.cls}">${cmvStatus.label}</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-0.5">
+                  <span class="text-lg font-extrabold num">${fmtPct(sum.cmvPct)}</span>
+                  <span class="text-xs text-[var(--muted-foreground)] num">Total: ${fmtBRL(sum.cmvTotal)}</span>
+                </div>
+              </div>
+
+              <div class="card-blue rounded-xl p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold" style="color:var(--chart-1)">Ponto de Equilíbrio</span>
+                  <span class="font-bold num">${Math.round(progressPct)}%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width:${progressPct}%; background:${progressPct >= 100 ? 'var(--success)' : 'var(--chart-1)'}"></div>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  ${periodGoal > 0
+                    ? (breakEvenUnits > 0
+                      ? `Para cobrir <strong class="text-[var(--foreground)] num">${fmtBRL(periodGoal)}</strong>, venda aprox. <strong class="text-[var(--foreground)]">${breakEvenUnits} lanches</strong>.`
+                      : `Meta de gastos para empatar: <strong class="text-[var(--foreground)] num">${fmtBRL(periodGoal)}</strong>.`)
+                    : 'Lance seus gastos ou defina a meta semanal em Ajustes.'}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div class="card-indigo rounded-xl p-2.5">
+                  <div class="text-xs font-semibold" style="color:var(--chart-4)">Reserva (20%)</div>
+                  <div class="text-base font-extrabold num mt-0.5">${fmtBRL(emergencyReserve)}</div>
+                </div>
+                <div class="card-green rounded-xl p-2.5">
+                  <div class="text-xs font-semibold" style="color:var(--success)">Retirada (80%)</div>
+                  <div class="text-base font-extrabold num mt-0.5">${fmtBRL(safeWithdraw)}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card-neutral rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold">Fechamento Diário &amp; Semanal (Últimos 7 dias)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Acompanhe o saldo de cada dia e veja imediatamente se fechou positivo ou negativo</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg font-bold num ${todaySum.netProfit > 0 ? 'pill-pos' : todaySum.netProfit < 0 ? 'pill-neg' : 'surface-subtle text-[var(--muted-foreground)]'}">Hoje: ${fmtBRL(todaySum.netProfit)}</span>
+                <span class="px-2.5 py-1 rounded-lg font-bold num ${weekSum.netProfit > 0 ? 'pill-pos' : weekSum.netProfit < 0 ? 'pill-neg' : 'surface-subtle text-[var(--muted-foreground)]'}">Semana: ${fmtBRL(weekSum.netProfit)}</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-semibold">Dia</th>
+                    <th class="py-2 px-3 font-semibold text-right" style="color:var(--success)">Entradas (+)</th>
+                    <th class="py-2 px-3 font-semibold text-right" style="color:var(--error)">Saídas (-)</th>
+                    <th class="py-2 px-3 font-semibold text-right">Lucro / Negativo</th>
+                    <th class="py-2 pl-3 font-semibold text-right">Situação</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${daily7.slice().reverse().map((d) => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-medium whitespace-nowrap">${esc(d.label)}</td>
+                      <td class="py-2.5 px-3 text-right num font-medium" style="color:${d.entries > 0 ? 'var(--success)' : 'var(--muted-foreground)'}">${fmtBRL(d.entries)}</td>
+                      <td class="py-2.5 px-3 text-right num font-medium" style="color:${d.exits > 0 ? 'var(--error)' : 'var(--muted-foreground)'}">${fmtBRL(d.exits)}</td>
+                      <td class="py-2.5 px-3 text-right font-bold num" style="color:${d.profit > 0 ? 'var(--success)' : d.profit < 0 ? 'var(--error)' : 'var(--muted-foreground)'}">
+                        ${fmtBRL(d.profit)}
+                      </td>
+                      <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${d.profit > 0 ? 'pill-pos' : d.profit < 0 ? 'pill-neg' : 'surface-subtle text-[var(--muted-foreground)]'}">
+                          ${d.profit > 0 ? 'Lucro' : d.profit < 0 ? 'Negativo' : 'Zerado'}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCashier() {
+        const cash = computeCashRegister();
+        const periodTxs = filterTransactionsByPeriod(state.transactions, ui.period, ui.selectedDate);
+        const filtered = periodTxs
+          .filter((tx) => ui.txFilterType === 'all' || tx.type === ui.txFilterType)
+          .filter((tx) => {
+            if (!ui.txSearch.trim()) return true;
+            const q = ui.txSearch.toLowerCase();
+            return (tx.description || '').toLowerCase().includes(q)
+              || (tx.category || '').toLowerCase().includes(q)
+              || (tx.payment || '').toLowerCase().includes(q);
+          })
+          .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+
+        return `
+          ${renderPeriodBar()}
+
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="card-blue rounded-2xl p-4 space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold" style="color:var(--chart-1)">Troco Inicial</span>
+                <button type="button" id="btn-edit-opening-2" class="pill-primary px-2 py-0.5 rounded-full text-xs font-bold cursor-pointer">Alterar</button>
+              </div>
+              <div class="text-xl font-extrabold num" style="color:var(--chart-1)">${fmtBRL(state.openingCash)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Dinheiro na abertura</p>
+            </div>
+
+            <div class="${cash.cashDrawer >= 0 ? 'card-green' : 'card-red'} rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:${cash.cashDrawer >= 0 ? 'var(--success)' : 'var(--error)'}">Gaveta (Dinheiro)</div>
+              <div class="text-xl font-extrabold num" style="color:${cash.cashDrawer >= 0 ? 'var(--success)' : 'var(--error)'}">${fmtBRL(cash.cashDrawer)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Troco + Dinheiro líquido</p>
+            </div>
+
+            <div class="card-teal rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--chart-2)">Saldo em Pix</div>
+              <div class="text-xl font-extrabold num" style="color:${cash.byMethod.Pix >= 0 ? 'var(--chart-2)' : 'var(--error)'}">${fmtBRL(cash.byMethod.Pix)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Entradas e saídas via Pix</p>
+            </div>
+
+            <div class="card-indigo rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--chart-4)">Cartão &amp; Delivery</div>
+              <div class="text-xl font-extrabold num" style="color:var(--chart-4)">${fmtBRL(cash.byMethod['Cartão'] + cash.byMethod['App/Delivery'])}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">Cartão: ${fmtBRL(cash.byMethod['Cartão'])} • Apps: ${fmtBRL(cash.byMethod['App/Delivery'])}</p>
+            </div>
+          </section>
+
+          <section class="card-neutral rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold">Extrato de Entradas e Saídas</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">${filtered.length} lançamento(s) no período</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-cash-sale" class="btn-success px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ Venda de Lanche</button>
+                <button type="button" id="btn-cash-in" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ Entrada Avulsa</button>
+                <button type="button" id="btn-cash-out" class="btn-danger px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">- Saída / Gasto</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex items-center gap-1.5">
+                ${[
+                  { id: 'all', label: 'Todos', activeCls: 'btn-primary' },
+                  { id: 'in', label: 'Entradas (+)', activeCls: 'btn-success' },
+                  { id: 'out', label: 'Saídas (-)', activeCls: 'btn-danger' }
+                ].map((f) => `
+                  <button type="button" data-tx-filter="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ui.txFilterType === f.id ? f.activeCls : 'btn-secondary'}">${f.label}</button>
+                `).join('')}
+              </div>
+              <input id="tx-search" type="search" value="${esc(ui.txSearch)}" placeholder="Buscar por descrição, categoria ou pagamento..." class="input-field sm:max-w-xs !py-1.5 !text-xs" />
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="surface-subtle rounded-xl text-center py-8 px-4 space-y-2">
+                <div class="text-sm font-semibold">Nenhum lançamento ainda</div>
+                <p class="text-xs text-[var(--muted-foreground)]">Clique em <strong>+ Venda de Lanche</strong>, <strong>+ Entrada Avulsa</strong> ou <strong>- Saída / Gasto</strong> para começar a preencher o caixa.</p>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-3 font-semibold">Data</th>
+                      <th class="py-2 px-3 font-semibold">Descrição &amp; Itens</th>
+                      <th class="py-2 px-3 font-semibold">Categoria</th>
+                      <th class="py-2 px-3 font-semibold">Pagamento</th>
+                      <th class="py-2 px-3 font-semibold text-right">Valor</th>
+                      <th class="py-2 pl-2 font-semibold text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${filtered.map((tx) => {
+                      const itemsSummary = Array.isArray(tx.items) && tx.items.length
+                        ? tx.items.map((i) => `${i.qty}x ${i.name}`).join(', ')
+                        : '';
+                      return `
+                        <tr>
+                          <td class="py-2.5 pr-3 whitespace-nowrap num text-[var(--muted-foreground)]">${shortDateBR(tx.date)}</td>
+                          <td class="py-2.5 px-3 min-w-[180px]">
+                            <div class="font-semibold">${esc(tx.description || tx.category)}</div>
+                            ${itemsSummary ? `<div class="text-xs text-[var(--muted-foreground)]">${esc(itemsSummary)}</div>` : ''}
+                          </td>
+                          <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${tx.type === 'in' ? 'pill-pos' : 'pill-neg'}">${esc(tx.category)}</span>
+                          </td>
+                          <td class="py-2.5 px-3 whitespace-nowrap text-xs text-[var(--muted-foreground)]">${esc(tx.payment || 'Dinheiro')}</td>
+                          <td class="py-2.5 px-3 text-right font-extrabold whitespace-nowrap num" style="color:${tx.type === 'in' ? 'var(--success)' : 'var(--error)'}">
+                            ${tx.type === 'in' ? '+' : '-'}${fmtBRL(tx.amount)}
+                          </td>
+                          <td class="py-2.5 pl-2 text-right whitespace-nowrap">
+                            <button type="button" data-del-tx="${esc(tx.id)}" class="text-xs hover:underline cursor-pointer" style="color:var(--error)">Excluir</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderIngredients() {
+        const q = ui.ingSearch.trim().toLowerCase();
+        const list = state.ingredients.filter((i) => !q || i.name.toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q));
+        const totalStockValue = state.ingredients.reduce((acc, i) => acc + (Number(i.stock) || 0) * getIngredientUnitCost(i), 0);
+        const lowCount = state.ingredients.filter((i) => Number(i.stock) <= Number(i.minStock)).length;
+
+        return `
+          <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="card-amber rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--warning)">Insumos Cadastrados</div>
+              <div class="text-2xl font-extrabold num" style="color:var(--warning)">${state.ingredients.length}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Ingredientes e embalagens</p>
+            </div>
+            <div class="card-blue rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--chart-1)">Valor em Estoque</div>
+              <div class="text-2xl font-extrabold num" style="color:var(--chart-1)">${fmtBRL(totalStockValue)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Calculado pelo valor pago</p>
+            </div>
+            <div class="${lowCount > 0 ? 'card-red' : 'card-green'} rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:${lowCount > 0 ? 'var(--error)' : 'var(--success)'}">Alertas de Reposição</div>
+              <div class="text-2xl font-extrabold num" style="color:${lowCount > 0 ? 'var(--error)' : 'var(--success)'}">${lowCount}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">${lowCount > 0 ? 'Itens precisando comprar' : 'Nenhum alerta no momento'}</p>
+            </div>
+          </section>
+
+          <section class="card-neutral rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold">Insumos, Ingredientes &amp; Valores</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Cadastre o valor pago na compra — o app calcula o custo por grama/unidade e atualiza o lucro dos lanches sozinho</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="ing-search" type="search" value="${esc(ui.ingSearch)}" placeholder="Filtrar insumo..." class="input-field !w-44 !py-1.5 !text-xs" />
+                <button type="button" id="btn-add-ing" class="btn-amber px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">+ Novo Insumo</button>
+              </div>
+            </div>
+
+            ${list.length === 0 ? `
+              <div class="surface-subtle rounded-xl text-center py-8 px-4 space-y-3">
+                <div class="text-sm font-semibold">Nenhum insumo cadastrado ainda</div>
+                <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Adicione seus ingredientes (ex: Pão, Carne, Queijo, Bacon, Embalagem) com o valor pago no pacote para o sistema calcular o custo exato de cada lanche.</p>
+                <button type="button" id="btn-add-ing-empty" class="btn-amber px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">+ Cadastrar Primeiro Insumo</button>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-3 font-semibold">Insumo / Ingrediente</th>
+                      <th class="py-2 px-3 font-semibold text-right">Pacote</th>
+                      <th class="py-2 px-3 font-semibold text-right">Valor Pago</th>
+                      <th class="py-2 px-3 font-semibold text-right">Custo Unitário</th>
+                      <th class="py-2 px-3 font-semibold text-right">Estoque</th>
+                      <th class="py-2 pl-3 font-semibold text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${list.map((ing) => {
+                      const unitCost = getIngredientUnitCost(ing);
+                      const isLow = Number(ing.stock) <= Number(ing.minStock);
+                      const unitDisplay = (ing.unit === 'g' || ing.unit === 'ml')
+                        ? `${fmtBRL(unitCost * 100)} / 100${ing.unit}`
+                        : `${fmtBRL(unitCost)} / ${ing.unit}`;
+                      return `
+                        <tr>
+                          <td class="py-2.5 pr-3">
+                            <div class="font-semibold">${esc(ing.name)}</div>
+                            <span class="pill-warn px-2 py-0.5 rounded-full text-xs font-medium">${esc(ing.category || 'Geral')}</span>
+                          </td>
+                          <td class="py-2.5 px-3 text-right whitespace-nowrap num">${fmtNum(ing.packQty)} ${esc(ing.unit)}</td>
+                          <td class="py-2.5 px-3 text-right whitespace-nowrap font-bold num" style="color:var(--warning)">${fmtBRL(ing.packCost)}</td>
+                          <td class="py-2.5 px-3 text-right whitespace-nowrap num text-[var(--muted-foreground)]">${unitDisplay}</td>
+                          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold num ${isLow ? 'pill-neg' : 'pill-pos'}">
+                              ${fmtNum(ing.stock)} ${esc(ing.unit)}${isLow ? ' • Baixo' : ''}
+                            </span>
+                          </td>
+                          <td class="py-2.5 pl-3 text-right whitespace-nowrap space-x-2">
+                            <button type="button" data-buy-ing="${esc(ing.id)}" class="pill-pos px-2 py-1 rounded-md text-xs font-bold cursor-pointer">+ Comprar</button>
+                            <button type="button" data-edit-ing="${esc(ing.id)}" class="text-xs font-semibold cursor-pointer hover:underline" style="color:var(--chart-1)">Editar</button>
+                            <button type="button" data-del-ing="${esc(ing.id)}" class="text-xs cursor-pointer hover:underline" style="color:var(--error)">Excluir</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderRanking() {
+        const periodTxs = filterTransactionsByPeriod(state.transactions, ui.period, ui.selectedDate);
+        const items = computeProductRanking(periodTxs);
+
+        const byPriceDesc = [...items].sort((a, b) => b.price - a.price);
+        const mostExpensive = byPriceDesc[0];
+        const cheapest = byPriceDesc[byPriceDesc.length - 1];
+        const topSeller = [...items].sort((a, b) => b.qtySold - a.qtySold)[0];
+        const lowestMargin = [...items].sort((a, b) => a.marginPct - b.marginPct)[0];
+
+        const sorted = [...items].sort((a, b) => {
+          if (ui.rankSort === 'price_desc') return b.price - a.price;
+          if (ui.rankSort === 'price_asc') return a.price - b.price;
+          if (ui.rankSort === 'profit_desc') return b.totalProfit - a.totalProfit;
+          if (ui.rankSort === 'margin_asc') return a.marginPct - b.marginPct;
+          return b.qtySold - a.qtySold || b.revenue - a.revenue;
+        });
+
+        const maxPrice = Math.max(1, ...items.map((i) => Math.max(i.price, i.cost)));
+
+        return `
+          ${renderPeriodBar()}
+
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="card-green rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--success)">Campeão de Vendas</div>
+              <div class="text-base font-extrabold truncate">${topSeller && topSeller.qtySold > 0 ? esc(topSeller.name) : '—'}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">${topSeller && topSeller.qtySold > 0 ? `${topSeller.qtySold} vendidos • ${fmtBRL(topSeller.revenue)}` : 'Sem vendas no período'}</p>
+            </div>
+
+            <div class="card-indigo rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--chart-4)">Mais Caro do Cardápio</div>
+              <div class="text-base font-extrabold truncate">${mostExpensive ? esc(mostExpensive.name) : '—'}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">${mostExpensive ? `Preço: ${fmtBRL(mostExpensive.price)} • Margem ${fmtPct(mostExpensive.marginPct)}` : 'Cadastre seus lanches'}</p>
+            </div>
+
+            <div class="card-teal rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--chart-2)">Mais Barato do Cardápio</div>
+              <div class="text-base font-extrabold truncate">${cheapest ? esc(cheapest.name) : '—'}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">${cheapest ? `Preço: ${fmtBRL(cheapest.price)} • Custo ${fmtBRL(cheapest.cost)}` : 'Cadastre seus lanches'}</p>
+            </div>
+
+            <div class="${lowestMargin && lowestMargin.cost > 0 && lowestMargin.marginPct < 40 ? 'card-red' : 'card-amber'} rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-semibold" style="color:${lowestMargin && lowestMargin.cost > 0 && lowestMargin.marginPct < 40 ? 'var(--error)' : 'var(--warning)'}">Ajuste de Preço</div>
+              <div class="text-base font-extrabold truncate">${lowestMargin ? esc(lowestMargin.name) : '—'}</div>
+              <p class="text-xs text-[var(--muted-foreground)] num">
+                ${lowestMargin ? `Margem ${fmtPct(lowestMargin.marginPct)} • Sugerido: ${fmtBRL(lowestMargin.suggestedPrice)}` : 'Calculado pela ficha técnica'}
+              </p>
+            </div>
+          </section>
+
+          <section class="card-neutral rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold">Ranking de Lanches &amp; Ajuste de Preços</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Descubra quais lanches vendem mais, quais estão mais caros/baratos e ajuste preços com 1 clique</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="flex items-center gap-2 text-xs surface-subtle px-3 py-1.5 rounded-lg">
+                  <span class="text-[var(--muted-foreground)]">Margem alvo:</span>
+                  <input id="target-margin-slider" type="range" min="35" max="75" step="5" value="${Number(state.targetMarginPct) || 60}" class="w-20 accent-[var(--primary)]" />
+                  <strong class="num" style="color:var(--primary)">${Number(state.targetMarginPct) || 60}%</strong>
+                </label>
+                <button type="button" id="btn-add-product" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">+ Novo Lanche</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'qty', label: 'Mais Vendidos' },
+                { id: 'price_desc', label: 'Mais Caros' },
+                { id: 'price_asc', label: 'Mais Baratos' },
+                { id: 'profit_desc', label: 'Maior Lucro Total' },
+                { id: 'margin_asc', label: 'Menor Margem (Ajustar!)' }
+              ].map((s) => `
+                <button type="button" data-rank-sort="${s.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ui.rankSort === s.id ? 'btn-primary' : 'btn-secondary'}">
+                  ${s.label}
+                </button>
+              `).join('')}
+            </div>
+
+            ${sorted.length === 0 ? `
+              <div class="surface-subtle rounded-xl text-center py-8 px-4 space-y-3">
+                <div class="text-sm font-semibold">Nenhum lanche cadastrado no cardápio</div>
+                <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Cadastre seus lanches, porções e bebidas com o preço de venda e os ingredientes usados. O ranking e o cálculo de lucro atualizam sozinhos a cada venda!</p>
+                <button type="button" id="btn-add-product-empty" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">+ Cadastrar Primeiro Lanche</button>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-2 font-semibold">#</th>
+                      <th class="py-2 px-2 font-semibold">Lanche</th>
+                      <th class="py-2 px-2 font-semibold text-right">Vendidos</th>
+                      <th class="py-2 px-2 font-semibold text-right">Custo (CMV)</th>
+                      <th class="py-2 px-2 font-semibold text-right">Preço Atual</th>
+                      <th class="py-2 px-2 font-semibold text-right">Lucro / Un</th>
+                      <th class="py-2 px-2 font-semibold text-right">Margem</th>
+                      <th class="py-2 px-2 font-semibold text-right">Sugerido</th>
+                      <th class="py-2 pl-2 font-semibold text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${sorted.map((item, idx) => {
+                      const needsAdjust = item.cost > 0 && (item.marginPct < (Number(state.targetMarginPct) - 15) || item.unitProfit <= 0);
+                      const costBarW = Math.min(100, Math.round((item.cost / maxPrice) * 100));
+                      const priceBarW = Math.min(100, Math.round((item.price / maxPrice) * 100));
+                      return `
+                        <tr>
+                          <td class="py-3 pr-2 font-extrabold num" style="color:${idx === 0 ? 'var(--warning)' : 'var(--muted-foreground)'}">${idx + 1}º</td>
+                          <td class="py-3 px-2 min-w-[170px]">
+                            <div class="font-semibold flex items-center gap-1.5 flex-wrap">
+                              <span>${esc(item.name)}</span>
+                              ${items.length > 1 && mostExpensive && item.id === mostExpensive.id ? '<span class="badge-indigo px-1.5 py-0.5 rounded text-xs font-semibold">Mais caro</span>' : ''}
+                              ${items.length > 1 && cheapest && item.id === cheapest.id ? '<span class="badge-teal px-1.5 py-0.5 rounded text-xs font-semibold">Mais barato</span>' : ''}
+                            </div>
+                            <div class="mt-1.5 max-w-[180px]">
+                              <div class="h-2 rounded-full surface-subtle overflow-hidden relative" title="Âmbar: Custo | Verde: Preço">
+                                <div class="h-full rounded-full absolute left-0 top-0" style="width:${priceBarW}%; background:var(--success); opacity:0.55"></div>
+                                <div class="h-full rounded-full absolute left-0 top-0" style="width:${costBarW}%; background:var(--warning)"></div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="py-3 px-2 text-right font-bold num">${item.qtySold}</td>
+                          <td class="py-3 px-2 text-right num font-medium" style="color:var(--warning)">${fmtBRL(item.cost)}</td>
+                          <td class="py-3 px-2 text-right font-bold num">${fmtBRL(item.price)}</td>
+                          <td class="py-3 px-2 text-right font-extrabold num" style="color:${item.unitProfit >= 0 ? 'var(--success)' : 'var(--error)'}">
+                            ${fmtBRL(item.unitProfit)}
+                          </td>
+                          <td class="py-3 px-2 text-right whitespace-nowrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold num ${item.marginPct >= 50 ? 'pill-pos' : item.marginPct >= 35 ? 'pill-warn' : 'pill-neg'}">
+                              ${fmtPct(item.marginPct)}
+                            </span>
+                          </td>
+                          <td class="py-3 px-2 text-right whitespace-nowrap">
+                            <div class="font-bold num">${item.cost > 0 ? fmtBRL(item.suggestedPrice) : '—'}</div>
+                            ${needsAdjust && item.suggestedPrice > item.price ? `
+                              <button type="button" data-apply-price="${esc(item.id)}" data-new-price="${item.suggestedPrice}" class="pill-primary px-2 py-0.5 rounded text-xs font-bold cursor-pointer mt-0.5">
+                                Aplicar
+                              </button>
+                            ` : `<span class="text-xs text-[var(--muted-foreground)]">${item.cost > 0 ? 'OK' : 'Sem receita'}</span>`}
+                          </td>
+                          <td class="py-3 pl-2 text-right whitespace-nowrap space-x-2">
+                            <button type="button" data-edit-prod="${esc(item.id)}" class="text-xs font-semibold hover:underline cursor-pointer" style="color:var(--chart-1)">Editar</button>
+                            <button type="button" data-del-prod="${esc(item.id)}" class="text-xs hover:underline cursor-pointer" style="color:var(--error)">Excluir</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderGuide() {
+        return `
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-blue rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-bold" style="color:var(--chart-1)">1. Separe o Caixa da Lanchonete do Bolso Pessoal</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                O erro nº 1 de quem começa é pegar dinheiro da gaveta para contas pessoais sem anotar. Sempre que fizer uma retirada pessoal (pró-labore), lance como <strong>Saída → Retirada / Pró-labore</strong>. Assim você sabe exatamente se a lanchonete dá lucro de verdade.
+              </p>
+            </div>
+
+            <div class="card-amber rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-bold" style="color:var(--warning)">2. Entenda o CMV (Custo dos Ingredientes)</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Em lanchonetes saudáveis, o custo dos ingredientes + embalagem costuma ficar entre <strong>28% e 35%</strong> do preço de venda (margem de 65% a 72%). Se passar de 45%, mesmo vendendo muito sobra pouco depois de pagar gás, luz e motoboy.
+              </p>
+            </div>
+
+            <div class="card-red rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-bold" style="color:var(--error)">3. Dias Negativos de Reposição São Normais</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                É normal o fechamento de <strong>1 dia</strong> ficar vermelho (negativo) quando você faz compra grande no atacadão ou compra botijão de gás. Acompanhe sempre o <strong>resultado semanal</strong> junto com o diário: a semana é que precisa fechar no verde!
+              </p>
+            </div>
+
+            <div class="card-indigo rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-bold" style="color:var(--chart-4)">4. Use o Ranking para Ajustar Preços</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Lanches no <strong>Top 3 mais vendidos</strong> com margem baixa são onde um ajuste de R$ 2,00 ou R$ 3,00 faz grande diferença no mês. Já itens baratos com ótima margem (batata e refrigerante) são ideais para vender em combo e aumentar o Ticket Médio.
+              </p>
+            </div>
+
+            <div class="card-green rounded-2xl p-4 space-y-2.5 md:col-span-2">
+              <h2 class="text-sm font-bold" style="color:var(--success)">5. Rotina Rápida do Dia (3 minutos)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="card-neutral rounded-xl p-3">
+                  <div class="font-bold mb-1" style="color:var(--chart-1)">Abertura</div>
+                  <span class="text-[var(--muted-foreground)]">Defina o troco na gaveta e verifique se algum insumo está com alerta vermelho de estoque baixo.</span>
+                </div>
+                <div class="card-neutral rounded-xl p-3">
+                  <div class="font-bold mb-1" style="color:var(--success)">Durante o Turno</div>
+                  <span class="text-[var(--muted-foreground)]">Clique no botão verde <strong>+ Nova Venda</strong> a cada pedido e no vermelho <strong>- Registrar Gasto</strong> em qualquer despesa.</span>
+                </div>
+                <div class="card-neutral rounded-xl p-3">
+                  <div class="font-bold mb-1" style="color:var(--chart-4)">Fechamento</div>
+                  <span class="text-[var(--muted-foreground)]">Confira o dinheiro físico com "Gaveta (Dinheiro)" e guarde 20% do lucro na reserva. Uma vez por semana, clique em <strong>Ajustes / Backup</strong> e baixe o backup JSON!</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // ---------- Modals ----------
+      function openModal(title, bodyHtml) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        const root = document.getElementById('modal-root');
+        root.classList.remove('hidden');
+        root.classList.add('flex');
+      }
+
+      function closeModal() {
+        const root = document.getElementById('modal-root');
+        root.classList.add('hidden');
+        root.classList.remove('flex');
+      }
+
+      function openQuickSaleModal() {
+        if (state.products.length === 0) {
+          openModal('Nova Venda', `
+            <div class="space-y-4">
+              <div class="card-amber rounded-xl p-3 text-xs">
+                Você ainda não cadastrou lanches no cardápio. Cadastre seus lanches para usar o PDV de 1 toque e atualizar o Ranking automaticamente, ou faça uma venda avulsa agora.
+              </div>
+              <div class="flex flex-wrap justify-end gap-2">
+                <button type="button" id="qs-go-manual" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Lançar Venda Avulsa (R$)</button>
+                <button type="button" id="qs-go-prod" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">+ Cadastrar Primeiro Lanche</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('qs-go-manual').onclick = () => openTransactionModal('in');
+          document.getElementById('qs-go-prod').onclick = () => openProductModal(null);
+          return;
+        }
+
+        ui.cart = {};
+        const renderBody = () => {
+          const items = Object.entries(ui.cart)
+            .filter(([, q]) => q > 0)
+            .map(([pid, q]) => {
+              const p = state.products.find((x) => x.id === pid);
+              return p ? { p, qty: q, subtotal: p.price * q } : null;
+            }).filter(Boolean);
+          const subtotal = items.reduce((s, x) => s + x.subtotal, 0);
+
+          return `
+            <div class="space-y-3">
+              <div class="text-xs text-[var(--muted-foreground)]">Toque em <strong>+</strong> nos lanches para montar o pedido:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+                ${state.products.map((p) => {
+                  const qty = ui.cart[p.id] || 0;
+                  return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${qty > 0 ? 'card-green' : 'border-[var(--border)]'}">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${esc(p.name)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] num">${fmtBRL(p.price)}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-cart-dec="${esc(p.id)}" class="btn-secondary w-7 h-7 rounded-md text-xs font-bold cursor-pointer">-</button>
+                        <span class="w-5 text-center text-xs font-bold num">${qty}</span>
+                        <button type="button" data-cart-inc="${esc(p.id)}" class="btn-success w-7 h-7 rounded-md text-xs font-bold cursor-pointer">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border)]">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Data</label>
+                  <input id="sale-date" type="date" value="${todayISO()}" class="input-field !text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Pagamento</label>
+                  <select id="sale-payment" class="input-field !text-xs">
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                    <option value="App/Delivery">App/Delivery</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Desconto (R$)</label>
+                  <input id="sale-discount" type="number" step="0.50" min="0" value="0" class="input-field !text-xs num" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Cliente / Observação (opcional)</label>
+                <input id="sale-desc" type="text" placeholder="Ex: Balcão, Mesa 2, WhatsApp..." class="input-field !text-xs" />
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Total da Venda</div>
+                  <div id="sale-total-display" class="text-xl font-extrabold num" style="color:var(--success)">${fmtBRL(subtotal)}</div>
+                </div>
+                <button type="button" id="btn-confirm-sale" class="btn-success px-4 py-2 rounded-lg text-xs font-bold cursor-pointer" ${items.length === 0 ? 'disabled style="opacity:0.45"' : ''}>
+                  Finalizar &amp; Lançar no Caixa
+                </button>
+              </div>
+            </div>
+          `;
+        };
+
+        openModal('Nova Venda (PDV Rápido)', renderBody());
+
+        const modalBody = document.getElementById('modal-body');
+        const refreshCartUI = () => {
+          const prevDate = document.getElementById('sale-date')?.value || todayISO();
+          const prevPay = document.getElementById('sale-payment')?.value || 'Pix';
+          const prevDisc = document.getElementById('sale-discount')?.value || '0';
+          const prevDesc = document.getElementById('sale-desc')?.value || '';
+          modalBody.innerHTML = renderBody();
+          document.getElementById('sale-date').value = prevDate;
+          document.getElementById('sale-payment').value = prevPay;
+          document.getElementById('sale-discount').value = prevDisc;
+          document.getElementById('sale-desc').value = prevDesc;
+          updateTotal();
+        };
+
+        const updateTotal = () => {
+          const raw = Object.entries(ui.cart).reduce((s, [pid, q]) => {
+            const p = state.products.find((x) => x.id === pid);
+            return s + (p ? p.price * q : 0);
+          }, 0);
+          const disc = Math.max(0, Number(document.getElementById('sale-discount')?.value) || 0);
+          const finalAmt = Math.max(0, raw - disc);
+          const disp = document.getElementById('sale-total-display');
+          if (disp) disp.textContent = fmtBRL(finalAmt);
+        };
+
+        modalBody.onclick = (e) => {
+          const inc = e.target.closest('[data-cart-inc]');
+          const dec = e.target.closest('[data-cart-dec]');
+          if (inc) {
+            const id = inc.dataset.cartInc;
+            ui.cart[id] = (ui.cart[id] || 0) + 1;
+            refreshCartUI();
+          } else if (dec) {
+            const id = dec.dataset.cartDec;
+            ui.cart[id] = Math.max(0, (ui.cart[id] || 0) - 1);
+            refreshCartUI();
+          } else if (e.target.id === 'btn-confirm-sale') {
+            const saleItems = Object.entries(ui.cart)
+              .filter(([, q]) => q > 0)
+              .map(([pid, q]) => {
+                const p = state.products.find((x) => x.id === pid);
+                return p ? { productId: p.id, name: p.name, qty: q, unitPrice: p.price, unitCost: getProductCost(p) } : null;
+              }).filter(Boolean);
+            if (saleItems.length === 0) return;
+
+            const raw = saleItems.reduce((s, it) => s + it.qty * it.unitPrice, 0);
+            const disc = Math.max(0, Number(document.getElementById('sale-discount').value) || 0);
+            const finalAmt = Math.max(0, raw - disc);
+            const date = document.getElementById('sale-date').value || todayISO();
+            const payment = document.getElementById('sale-payment').value || 'Pix';
+            const desc = document.getElementById('sale-desc').value.trim() || `Venda (${saleItems.reduce((s, i) => s + i.qty, 0)} itens)`;
+
+            state.transactions.push({
+              id: uid('tx'),
+              date,
+              type: 'in',
+              category: 'Venda de Lanches',
+              payment,
+              description: disc > 0 ? `${desc} (desc. ${fmtBRL(disc)})` : desc,
+              amount: finalAmt,
+              costType: 'variavel',
+              items: saleItems
+            });
+
+            if (state.deductStockOnSale) {
+              saleItems.forEach((it) => {
+                const prod = state.products.find((p) => p.id === it.productId);
+                if (prod && Array.isArray(prod.recipe)) {
+                  prod.recipe.forEach((r) => {
+                    const ing = state.ingredients.find((i) => i.id === r.ingredientId);
+                    if (ing) {
+                      ing.stock = Math.max(0, (Number(ing.stock) || 0) - (Number(r.qty) || 0) * it.qty);
+                    }
+                  });
+                }
+              });
+            }
+
+            saveState();
+            closeModal();
+            render();
+            showToast(`Venda de ${fmtBRL(finalAmt)} lançada no caixa!`, 'success');
+          }
+        };
+
+        modalBody.oninput = (e) => {
+          if (e.target.id === 'sale-discount') updateTotal();
+        };
+      }
+
+      function openTransactionModal(defaultType = 'out') {
+        const isOut = defaultType === 'out';
+        const categoriesOut = [
+          'Insumos / Ingredientes',
+          'Embalagens',
+          'Gás / Energia / Água',
+          'Aluguel / Fixos',
+          'Taxas / Delivery',
+          'Retirada / Pró-labore',
+          'Outros Gastos'
+        ];
+        const categoriesIn = [
+          'Venda Avulsa',
+          'Reforço de Caixa',
+          'Outros Recebimentos'
+        ];
+
+        openModal(isOut ? 'Registrar Saída / Gasto (-)' : 'Registrar Entrada (+)', `
+          <form id="tx-form" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Tipo</label>
+                <select id="tx-type" class="input-field !text-xs">
+                  <option value="out" ${isOut ? 'selected' : ''}>Saída / Gasto (-)</option>
+                  <option value="in" ${!isOut ? 'selected' : ''}>Entrada (+)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Data</label>
+                <input id="tx-date" type="date" value="${todayISO()}" required class="input-field !text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Valor (R$)</label>
+                <input id="tx-amount" type="number" step="0.01" min="0.01" required placeholder="0,00" class="input-field !text-xs num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Forma de Pagamento</label>
+                <select id="tx-payment" class="input-field !text-xs">
+                  <option value="Dinheiro">Dinheiro (Gaveta)</option>
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão">Cartão</option>
+                  <option value="App/Delivery">App/Delivery</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Categoria</label>
+                <select id="tx-category" class="input-field !text-xs">
+                  ${(isOut ? categoriesOut : categoriesIn).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div id="tx-costtype-wrap" class="${isOut ? '' : 'hidden'}">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Classificação</label>
+                <select id="tx-costtype" class="input-field !text-xs">
+                  <option value="variavel">Variável (insumos, entregas)</option>
+                  <option value="fixo">Fixo (aluguel, gás, energia)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">Descrição</label>
+              <input id="tx-desc" type="text" required placeholder="Ex: Compra de pão e queijo, botijão de gás..." class="input-field !text-xs" />
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" id="tx-cancel" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">Cancelar</button>
+              <button id="tx-submit-btn" type="submit" class="${isOut ? 'btn-danger' : 'btn-success'} px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Salvar no Caixa</button>
+            </div>
+          </form>
+        `);
+
+        const typeSel = document.getElementById('tx-type');
+        const catSel = document.getElementById('tx-category');
+        const costWrap = document.getElementById('tx-costtype-wrap');
+        const submitBtn = document.getElementById('tx-submit-btn');
+        typeSel.onchange = () => {
+          const out = typeSel.value === 'out';
+          catSel.innerHTML = (out ? categoriesOut : categoriesIn).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+          costWrap.classList.toggle('hidden', !out);
+          submitBtn.className = `${out ? 'btn-danger' : 'btn-success'} px-4 py-2 rounded-lg text-xs font-bold cursor-pointer`;
+        };
+        document.getElementById('tx-cancel').onclick = closeModal;
+        document.getElementById('tx-form').onsubmit = (e) => {
+          e.preventDefault();
+          const type = typeSel.value;
+          const amount = Math.abs(Number(document.getElementById('tx-amount').value) || 0);
+          if (amount <= 0) return;
+
+          state.transactions.push({
+            id: uid('tx'),
+            date: document.getElementById('tx-date').value || todayISO(),
+            type,
+            category: catSel.value,
+            payment: document.getElementById('tx-payment').value,
+            description: document.getElementById('tx-desc').value.trim(),
+            amount,
+            costType: type === 'out' ? document.getElementById('tx-costtype').value : 'variavel'
+          });
+          saveState();
+          closeModal();
+          render();
+          showToast(type === 'out' ? `Gasto de ${fmtBRL(amount)} registrado!` : `Entrada de ${fmtBRL(amount)} registrada!`, type === 'out' ? 'error' : 'success');
+        };
+      }
+
+      function openIngredientModal(existingId = null) {
+        const ing = existingId ? state.ingredients.find((i) => i.id === existingId) : null;
+        openModal(ing ? `Editar Insumo: ${ing.name}` : 'Novo Insumo / Ingrediente', `
+          <form id="ing-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Nome do Insumo</label>
+                <input id="ing-name" type="text" required value="${esc(ing ? ing.name : '')}" placeholder="Ex: Pão Brioche, Carne, Queijo..." class="input-field !text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Categoria</label>
+                <input id="ing-cat" type="text" value="${esc(ing ? ing.category : 'Ingredientes')}" placeholder="Proteínas, Pães, Embalagens..." class="input-field !text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Unidade</label>
+                <select id="ing-unit" class="input-field !text-xs">
+                  ${['un', 'g', 'kg', 'ml', 'L', 'pct'].map((u) => `<option value="${u}" ${ing && ing.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Qtd. no Pacote</label>
+                <input id="ing-packqty" type="number" step="0.01" min="0.01" required value="${ing ? ing.packQty : 1}" class="input-field !text-xs num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Valor Pago (R$)</label>
+                <input id="ing-packcost" type="number" step="0.01" min="0" required value="${ing ? ing.packCost : ''}" placeholder="0,00" class="input-field !text-xs num" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Estoque Atual</label>
+                <input id="ing-stock" type="number" step="0.01" min="0" required value="${ing ? ing.stock : 0}" class="input-field !text-xs num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Estoque Mínimo (Alerta)</label>
+                <input id="ing-min" type="number" step="0.01" min="0" required value="${ing ? ing.minStock : 5}" class="input-field !text-xs num" />
+              </div>
+            </div>
+
+            <div id="ing-preview" class="card-amber rounded-xl p-2.5 text-xs font-medium"></div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" id="ing-cancel" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">Cancelar</button>
+              <button type="submit" class="btn-amber px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Salvar Insumo</button>
+            </div>
+          </form>
+        `);
+
+        const updatePreview = () => {
+          const u = document.getElementById('ing-unit').value;
+          const pq = Number(document.getElementById('ing-packqty').value) || 0;
+          const pc = Number(document.getElementById('ing-packcost').value) || 0;
+          const uc = pq > 0 ? pc / pq : 0;
+          const text = (u === 'g' || u === 'ml')
+            ? `Custo calculado: ${fmtBRL(uc * 100)} a cada 100${u} (${fmtBRL(uc)} por ${u}).`
+            : `Custo calculado: ${fmtBRL(uc)} por ${u}.`;
+          document.getElementById('ing-preview').textContent = text;
+        };
+        ['ing-unit', 'ing-packqty', 'ing-packcost'].forEach((id) => {
+          document.getElementById(id).oninput = updatePreview;
+        });
+        updatePreview();
+
+        document.getElementById('ing-cancel').onclick = closeModal;
+        document.getElementById('ing-form').onsubmit = (e) => {
+          e.preventDefault();
+          const data = {
+            id: ing ? ing.id : uid('ing'),
+            name: document.getElementById('ing-name').value.trim(),
+            category: document.getElementById('ing-cat').value.trim() || 'Ingredientes',
+            unit: document.getElementById('ing-unit').value,
+            packQty: Math.max(0.01, Number(document.getElementById('ing-packqty').value) || 1),
+            packCost: Math.max(0, Number(document.getElementById('ing-packcost').value) || 0),
+            stock: Math.max(0, Number(document.getElementById('ing-stock').value) || 0),
+            minStock: Math.max(0, Number(document.getElementById('ing-min').value) || 0)
+          };
+          if (ing) {
+            Object.assign(ing, data);
+          } else {
+            state.ingredients.push(data);
+          }
+          saveState();
+          closeModal();
+          render();
+          showToast(ing ? 'Insumo atualizado e custos recalculados!' : 'Insumo cadastrado!', 'warn');
+        };
+      }
+
+      function openBuyIngredientModal(ingId) {
+        const ing = state.ingredients.find((i) => i.id === ingId);
+        if (!ing) return;
+        openModal(`Repor Estoque: ${ing.name}`, `
+          <form id="buy-ing-form" class="space-y-3">
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Estoque atual: <strong class="text-[var(--foreground)] num">${fmtNum(ing.stock)} ${esc(ing.unit)}</strong>. A compra atualiza o estoque, o preço unitário e pode lançar automaticamente no caixa.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Qtd. comprada (${esc(ing.unit)})</label>
+                <input id="buy-qty" type="number" step="0.01" min="0.01" required value="${ing.packQty}" class="input-field !text-xs num" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Valor total pago (R$)</label>
+                <input id="buy-cost" type="number" step="0.01" min="0.01" required value="${ing.packCost}" class="input-field !text-xs num" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Data</label>
+                <input id="buy-date" type="date" value="${todayISO()}" class="input-field !text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Pagamento</label>
+                <select id="buy-pay" class="input-field !text-xs">
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro (Gaveta)</option>
+                  <option value="Cartão">Cartão</option>
+                </select>
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="buy-log-tx" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>Lançar automaticamente como Saída (Gasto) no Caixa</span>
+            </label>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" id="buy-cancel" class="btn-secondary px-3.5 py-2 rounded-lg text-xs cursor-pointer">Cancelar</button>
+              <button type="submit" class="btn-success px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Confirmar Compra</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('buy-cancel').onclick = closeModal;
+        document.getElementById('buy-ing-form').onsubmit = (e) => {
+          e.preventDefault();
+          const qty = Math.max(0.01, Number(document.getElementById('buy-qty').value) || 0);
+          const cost = Math.max(0, Number(document.getElementById('buy-cost').value) || 0);
+          ing.stock = (Number(ing.stock) || 0) + qty;
+          ing.packQty = qty;
+          ing.packCost = cost;
+          if (document.getElementById('buy-log-tx').checked && cost > 0) {
+            state.transactions.push({
+              id: uid('tx'),
+              date: document.getElementById('buy-date').value || todayISO(),
+              type: 'out',
+              category: 'Insumos / Ingredientes',
+              payment: document.getElementById('buy-pay').value,
+              description: `Compra de ${ing.name} (${fmtNum(qty)} ${ing.unit})`,
+              amount: cost,
+              costType: 'variavel'
+            });
+          }
+          saveState();
+          closeModal();
+          render();
+          showToast(`Estoque de ${ing.name} atualizado!`, 'success');
+        };
+      }
+
+      function openProductModal(existingId = null) {
+        const prod = existingId ? state.products.find((p) => p.id === existingId) : null;
+        let recipeDraft = prod && Array.isArray(prod.recipe)
+          ? prod.recipe.map((r) => ({ ...r }))
+          : [];
+
+        const renderModalContent = () => {
+          const calcCost = recipeDraft.reduce((sum, r) => {
+            const ing = state.ingredients.find((i) => i.id === r.ingredientId);
+            return sum + getIngredientUnitCost(ing) * (Number(r.qty) || 0);
+          }, 0);
+          const curPrice = Number(document.getElementById('prod-price')?.value ?? (prod ? prod.price : 0)) || 0;
+          const unitProfit = curPrice - calcCost;
+          const margin = curPrice > 0 ? (unitProfit / curPrice) * 100 : 0;
+          const suggested = getSuggestedPrice(calcCost, state.targetMarginPct);
+
+          return `
+            <form id="prod-form" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Nome do Lanche / Item</label>
+                  <input id="prod-name" type="text" required value="${esc(prod ? prod.name : '')}" placeholder="Ex: X-Burguer, X-Salada, Batata..." class="input-field !text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Preço de Venda (R$)</label>
+                  <input id="prod-price" type="number" step="0.50" min="0" required value="${prod ? prod.price : ''}" placeholder="0,00" class="input-field !text-xs num" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Categoria</label>
+                <select id="prod-cat" class="input-field !text-xs">
+                  ${['Lanches', 'Combos', 'Porções', 'Bebidas', 'Sobremesas'].map((c) => `<option value="${c}" ${prod && prod.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold">Ficha Técnica (Insumos usados)</span>
+                  <button type="button" id="btn-add-recipe-row" class="pill-warn px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">+ Adicionar insumo</button>
+                </div>
+
+                <div id="recipe-rows" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                  ${recipeDraft.length === 0 ? `
+                    <div class="text-xs text-[var(--muted-foreground)] surface-subtle rounded-lg p-2.5">
+                      ${state.ingredients.length === 0
+                        ? 'Você pode salvar o lanche agora e adicionar os ingredientes depois na aba Insumos.'
+                        : 'Clique em "+ Adicionar insumo" para calcular o custo exato deste lanche.'}
+                    </div>
+                  ` : recipeDraft.map((row, idx) => {
+                    const selectedIng = state.ingredients.find((i) => i.id === row.ingredientId);
+                    const rowCost = getIngredientUnitCost(selectedIng) * (Number(row.qty) || 0);
+                    return `
+                      <div class="flex items-center gap-2">
+                        <select data-rec-ing="${idx}" class="input-field !text-xs flex-1">
+                          ${state.ingredients.map((i) => `<option value="${esc(i.id)}" ${i.id === row.ingredientId ? 'selected' : ''}>${esc(i.name)} (${esc(i.unit)})</option>`).join('')}
+                        </select>
+                        <input data-rec-qty="${idx}" type="number" step="0.01" min="0" value="${row.qty}" class="input-field !text-xs !w-20 num" title="Quantidade usada" />
+                        <span class="text-xs font-semibold w-16 text-right num shrink-0" style="color:var(--warning)">${fmtBRL(rowCost)}</span>
+                        <button type="button" data-rec-del="${idx}" class="text-xs px-1 cursor-pointer" style="color:var(--error)" title="Remover">✕</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div class="card-amber rounded-xl p-2.5">
+                  <div class="text-[var(--muted-foreground)]">Custo (CMV)</div>
+                  <div id="pv-cost" class="font-extrabold num">${fmtBRL(calcCost)}</div>
+                </div>
+                <div class="card-green rounded-xl p-2.5">
+                  <div class="text-[var(--muted-foreground)]">Lucro / Un</div>
+                  <div id="pv-profit" class="font-extrabold num" style="color:${unitProfit >= 0 ? 'var(--success)' : 'var(--error)'}">${fmtBRL(unitProfit)} (${fmtPct(margin)})</div>
+                </div>
+                <div class="card-blue rounded-xl p-2.5">
+                  <div class="text-[var(--muted-foreground)]">Sugerido (${state.targetMarginPct}%)</div>
+                  <div id="pv-sug" class="font-extrabold num" style="color:var(--chart-1)">${fmtBRL(suggested)}</div>
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+                <button type="button" id="prod-cancel" class="btn-secondary px-3.5 py-2 rounded-lg text-xs cursor-pointer">Cancelar</button>
+                <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Salvar Lanche</button>
+              </div>
+            </form>
+          `;
+        };
+
+        openModal(prod ? `Editar Lanche: ${prod.name}` : 'Novo Lanche no Cardápio', renderModalContent());
+        const modalBody = document.getElementById('modal-body');
+
+        const updateLiveMetrics = () => {
+          const calcCost = recipeDraft.reduce((sum, r) => {
+            const ing = state.ingredients.find((i) => i.id === r.ingredientId);
+            return sum + getIngredientUnitCost(ing) * (Number(r.qty) || 0);
+          }, 0);
+          const curPrice = Number(document.getElementById('prod-price')?.value) || 0;
+          const unitProfit = curPrice - calcCost;
+          const margin = curPrice > 0 ? (unitProfit / curPrice) * 100 : 0;
+          const suggested = getSuggestedPrice(calcCost, state.targetMarginPct);
+          document.getElementById('pv-cost').textContent = fmtBRL(calcCost);
+          const pvP = document.getElementById('pv-profit');
+          pvP.textContent = `${fmtBRL(unitProfit)} (${fmtPct(margin)})`;
+          pvP.style.color = unitProfit >= 0 ? 'var(--success)' : 'var(--error)';
+          document.getElementById('pv-sug').textContent = fmtBRL(suggested);
+        };
+
+        const redrawPreserving = () => {
+          const nameVal = document.getElementById('prod-name')?.value || '';
+          const priceVal = document.getElementById('prod-price')?.value || '';
+          const catVal = document.getElementById('prod-cat')?.value || 'Lanches';
+          modalBody.innerHTML = renderModalContent();
+          document.getElementById('prod-name').value = nameVal;
+          document.getElementById('prod-price').value = priceVal;
+          document.getElementById('prod-cat').value = catVal;
+          bindEvents();
+          updateLiveMetrics();
+        };
+
+        const bindEvents = () => {
+          document.getElementById('prod-cancel').onclick = closeModal;
+          document.getElementById('prod-price').oninput = updateLiveMetrics;
+          document.getElementById('btn-add-recipe-row').onclick = () => {
+            if (state.ingredients.length === 0) {
+              showToast('Cadastre ao menos 1 insumo na aba Insumos primeiro!', 'warn');
+              return;
+            }
+            recipeDraft.push({ ingredientId: state.ingredients[0].id, qty: 1 });
+            redrawPreserving();
+          };
+          modalBody.querySelectorAll('[data-rec-ing]').forEach((sel) => {
+            sel.onchange = () => {
+              recipeDraft[Number(sel.dataset.recIng)].ingredientId = sel.value;
+              redrawPreserving();
+            };
+          });
+          modalBody.querySelectorAll('[data-rec-qty]').forEach((inp) => {
+            inp.oninput = () => {
+              const idx = Number(inp.dataset.recQty);
+              recipeDraft[idx].qty = Math.max(0, Number(inp.value) || 0);
+              const ing = state.ingredients.find((i) => i.id === recipeDraft[idx].ingredientId);
+              const costSpan = inp.nextElementSibling;
+              if (costSpan) costSpan.textContent = fmtBRL(getIngredientUnitCost(ing) * recipeDraft[idx].qty);
+              updateLiveMetrics();
+            };
+          });
+          modalBody.querySelectorAll('[data-rec-del]').forEach((btn) => {
+            btn.onclick = () => {
+              recipeDraft.splice(Number(btn.dataset.recDel), 1);
+              redrawPreserving();
+            };
+          });
+          document.getElementById('prod-form').onsubmit = (e) => {
+            e.preventDefault();
+            const data = {
+              id: prod ? prod.id : uid('prod'),
+              name: document.getElementById('prod-name').value.trim(),
+              category: document.getElementById('prod-cat').value,
+              price: Math.max(0, Number(document.getElementById('prod-price').value) || 0),
+              recipe: recipeDraft.filter((r) => r.ingredientId && Number(r.qty) > 0)
+            };
+            if (prod) {
+              Object.assign(prod, data);
+            } else {
+              state.products.push(data);
+            }
+            saveState();
+            closeModal();
+            render();
+            showToast(prod ? 'Lanche atualizado!' : 'Lanche adicionado ao cardápio!', 'success');
+          };
+        };
+
+        bindEvents();
+      }
+
+      function openOpeningCashModal() {
+        openModal('Saldo Inicial / Troco do Caixa', `
+          <form id="opening-form" class="space-y-3">
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Informe quanto dinheiro foi colocado na gaveta para troco na abertura da lanchonete.
+            </p>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">Valor Inicial em Dinheiro (R$)</label>
+              <input id="opening-val" type="number" step="0.01" value="${Number(state.openingCash) || 0}" required class="input-field !text-sm num" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" id="opening-cancel" class="btn-secondary px-3.5 py-2 rounded-lg text-xs cursor-pointer">Cancelar</button>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Salvar Troco</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('opening-cancel').onclick = closeModal;
+        document.getElementById('opening-form').onsubmit = (e) => {
+          e.preventDefault();
+          state.openingCash = Number(document.getElementById('opening-val').value) || 0;
+          saveState();
+          closeModal();
+          render();
+          showToast('Saldo inicial do caixa atualizado!', 'success');
+        };
+      }
+
+      function openSettingsModal() {
+        openModal('Ajustes da Lanchonete & Backup', `
+          <div class="space-y-4">
+            <form id="settings-form" class="space-y-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Nome da Lanchonete</label>
+                <input id="set-name" type="text" value="${esc(state.shopName)}" class="input-field !text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Meta de Gastos Fixos / Semana (R$)</label>
+                  <input id="set-goal" type="number" step="10" min="0" value="${Number(state.weeklyFixedGoal) || 0}" class="input-field !text-xs num" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Troco Inicial (R$)</label>
+                  <input id="set-open" type="number" step="0.01" value="${Number(state.openingCash) || 0}" class="input-field !text-xs num" />
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input id="set-deduct" type="checkbox" ${state.deductStockOnSale ? 'checked' : ''} class="accent-[var(--primary)]" />
+                <span>Dar baixa automática no estoque de insumos ao registrar venda</span>
+              </label>
+              <div class="flex justify-end">
+                <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Salvar Ajustes</button>
+              </div>
+            </form>
+
+            <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-bold">Exportar &amp; Backup (Offline)</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-export-csv" class="btn-secondary px-3 py-1.5 rounded-lg text-xs cursor-pointer">Baixar Planilha (CSV)</button>
+                <button type="button" id="btn-export-json" class="btn-secondary px-3 py-1.5 rounded-lg text-xs cursor-pointer">Baixar Backup (JSON)</button>
+                <label class="btn-secondary px-3 py-1.5 rounded-lg text-xs cursor-pointer inline-flex items-center">
+                  Restaurar JSON
+                  <input id="input-import-json" type="file" accept=".json" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] space-y-2">
+              <div class="text-xs font-bold">Gerenciar Dados</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-clear-txs" class="btn-secondary px-3 py-1.5 rounded-lg text-xs cursor-pointer">Zerar Apenas Lançamentos</button>
+                <button type="button" id="btn-clear-all" class="btn-danger px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Zerar Tudo (Começar do Zero)</button>
+                <button type="button" id="btn-load-demo" class="btn-secondary px-3 py-1.5 rounded-lg text-xs cursor-pointer">Carregar Exemplo de Teste</button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        document.getElementById('settings-form').onsubmit = (e) => {
+          e.preventDefault();
+          state.shopName = document.getElementById('set-name').value.trim() || 'Minha Lanchonete';
+          state.weeklyFixedGoal = Math.max(0, Number(document.getElementById('set-goal').value) || 0);
+          state.openingCash = Number(document.getElementById('set-open').value) || 0;
+          state.deductStockOnSale = document.getElementById('set-deduct').checked;
+          saveState();
+          closeModal();
+          render();
+          showToast('Ajustes salvos!', 'success');
+        };
+
+        document.getElementById('btn-export-csv').onclick = () => {
+          const rows = [['Data', 'Tipo', 'Categoria', 'Pagamento', 'Descrição', 'Valor']];
+          state.transactions.forEach((tx) => {
+            const signed = tx.type === 'in' ? tx.amount : -tx.amount;
+            rows.push([tx.date, tx.type === 'in' ? 'Entrada' : 'Saida', tx.category, tx.payment, (tx.description || '').replace(/;/g, ','), signed.toFixed(2)]);
+          });
+          const csv = '\uFEFF' + rows.map((r) => r.join(';')).join('\n');
+          downloadFile(csv, `caixa_lanchonete_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+          showToast('Planilha CSV baixada!');
+        };
+
+        document.getElementById('btn-export-json').onclick = () => {
+          downloadFile(JSON.stringify(state, null, 2), `backup_lanchonete_${todayISO()}.json`, 'application/json');
+          showToast('Backup JSON baixado!');
+        };
+
+        document.getElementById('input-import-json').onchange = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (Array.isArray(parsed.ingredients) && Array.isArray(parsed.products) && Array.isArray(parsed.transactions)) {
+                state = parsed;
+                saveState();
+                closeModal();
+                render();
+                showToast('Backup restaurado com sucesso!');
+              } else {
+                showToast('Arquivo de backup inválido.', 'error');
+              }
+            } catch {
+              showToast('Erro ao ler arquivo JSON.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        };
+
+        document.getElementById('btn-clear-txs').onclick = () => {
+          state.transactions = [];
+          saveState();
+          closeModal();
+          render();
+          showToast('Lançamentos zerados!', 'warn');
+        };
+
+        document.getElementById('btn-clear-all').onclick = () => {
+          state = buildEmptyState();
+          saveState();
+          closeModal();
+          render();
+          showToast('Tudo zerado! Pronto para começar do zero.', 'warn');
+        };
+
+        document.getElementById('btn-load-demo').onclick = () => {
+          state = buildDemoState();
+          saveState();
+          closeModal();
+          render();
+          showToast('Exemplo de teste carregado!');
+        };
+      }
+
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function render() {
+        document.getElementById('shop-title').textContent = `${state.shopName || 'ChapaFácil'} — Caixa & Lucros`;
+
+        const tabClasses = {
+          overview: 'active-overview',
+          cashier: 'active-cashier',
+          ingredients: 'active-ingredients',
+          ranking: 'active-ranking',
+          guide: 'active-guide'
+        };
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          Object.values(tabClasses).forEach((c) => btn.classList.remove(c));
+          if (btn.dataset.tab === ui.activeTab) {
+            btn.classList.add(tabClasses[ui.activeTab]);
+          }
+        });
+
+        renderAlerts();
+
+        const main = document.getElementById('main-content');
+        if (ui.activeTab === 'overview') main.innerHTML = renderOverview();
+        else if (ui.activeTab === 'cashier') main.innerHTML = renderCashier();
+        else if (ui.activeTab === 'ingredients') main.innerHTML = renderIngredients();
+        else if (ui.activeTab === 'ranking') main.innerHTML = renderRanking();
+        else if (ui.activeTab === 'guide') main.innerHTML = renderGuide();
+
+        wireDynamicEvents();
+      }
+
+      function wireDynamicEvents() {
+        const main = document.getElementById('main-content');
+
+        const obCash = document.getElementById('ob-cash');
+        if (obCash) obCash.onclick = openOpeningCashModal;
+        const obIng = document.getElementById('ob-ing');
+        if (obIng) obIng.onclick = () => { ui.activeTab = 'ingredients'; render(); openIngredientModal(null); };
+        const obProd = document.getElementById('ob-prod');
+        if (obProd) obProd.onclick = () => { ui.activeTab = 'ranking'; render(); openProductModal(null); };
+        const obSale = document.getElementById('ob-sale');
+        if (obSale) obSale.onclick = openQuickSaleModal;
+
+        main.querySelectorAll('[data-period]').forEach((b) => {
+          b.onclick = () => { ui.period = b.dataset.period; render(); };
+        });
+        const refDate = document.getElementById('ref-date');
+        if (refDate) refDate.onchange = () => { ui.selectedDate = refDate.value || todayISO(); render(); };
+
+        const editOpen1 = document.getElementById('btn-edit-opening');
+        if (editOpen1) editOpen1.onclick = openOpeningCashModal;
+        const editOpen2 = document.getElementById('btn-edit-opening-2');
+        if (editOpen2) editOpen2.onclick = openOpeningCashModal;
+
+        const cashSale = document.getElementById('btn-cash-sale');
+        if (cashSale) cashSale.onclick = openQuickSaleModal;
+        const cashIn = document.getElementById('btn-cash-in');
+        if (cashIn) cashIn.onclick = () => openTransactionModal('in');
+        const cashOut = document.getElementById('btn-cash-out');
+        if (cashOut) cashOut.onclick = () => openTransactionModal('out');
+
+        main.querySelectorAll('[data-tx-filter]').forEach((b) => {
+          b.onclick = () => { ui.txFilterType = b.dataset.txFilter; render(); };
+        });
+        const txSearch = document.getElementById('tx-search');
+        if (txSearch) {
+          txSearch.oninput = () => {
+            ui.txSearch = txSearch.value;
+            const pos = txSearch.selectionStart;
+            render();
+            const el = document.getElementById('tx-search');
+            if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          };
+        }
+        main.querySelectorAll('[data-del-tx]').forEach((b) => {
+          b.onclick = () => {
+            state.transactions = state.transactions.filter((t) => t.id !== b.dataset.delTx);
+            saveState();
+            render();
+            showToast('Lançamento removido.', 'warn');
+          };
+        });
+
+        const addIng = document.getElementById('btn-add-ing');
+        if (addIng) addIng.onclick = () => openIngredientModal(null);
+        const addIngEmpty = document.getElementById('btn-add-ing-empty');
+        if (addIngEmpty) addIngEmpty.onclick = () => openIngredientModal(null);
+        const ingSearch = document.getElementById('ing-search');
+        if (ingSearch) {
+          ingSearch.oninput = () => {
+            ui.ingSearch = ingSearch.value;
+            const pos = ingSearch.selectionStart;
+            render();
+            const el = document.getElementById('ing-search');
+            if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          };
+        }
+        main.querySelectorAll('[data-edit-ing]').forEach((b) => {
+          b.onclick = () => openIngredientModal(b.dataset.editIng);
+        });
+        main.querySelectorAll('[data-buy-ing]').forEach((b) => {
+          b.onclick = () => openBuyIngredientModal(b.dataset.buyIng);
+        });
+        main.querySelectorAll('[data-del-ing]').forEach((b) => {
+          b.onclick = () => {
+            const id = b.dataset.delIng;
+            state.ingredients = state.ingredients.filter((i) => i.id !== id);
+            state.products.forEach((p) => {
+              if (Array.isArray(p.recipe)) p.recipe = p.recipe.filter((r) => r.ingredientId !== id);
+            });
+            saveState();
+            render();
+            showToast('Insumo excluído.', 'warn');
+          };
+        });
+
+        const addProd = document.getElementById('btn-add-product');
+        if (addProd) addProd.onclick = () => openProductModal(null);
+        const addProdEmpty = document.getElementById('btn-add-product-empty');
+        if (addProdEmpty) addProdEmpty.onclick = () => openProductModal(null);
+        const slider = document.getElementById('target-margin-slider');
+        if (slider) {
+          slider.oninput = () => {
+            state.targetMarginPct = Number(slider.value) || 60;
+            saveState();
+            render();
+          };
+        }
+        main.querySelectorAll('[data-rank-sort]').forEach((b) => {
+          b.onclick = () => { ui.rankSort = b.dataset.rankSort; render(); };
+        });
+        main.querySelectorAll('[data-edit-prod]').forEach((b) => {
+          b.onclick = () => openProductModal(b.dataset.editProd);
+        });
+        main.querySelectorAll('[data-del-prod]').forEach((b) => {
+          b.onclick = () => {
+            state.products = state.products.filter((p) => p.id !== b.dataset.delProd);
+            saveState();
+            render();
+            showToast('Lanche removido do cardápio.', 'warn');
+          };
+        });
+        main.querySelectorAll('[data-apply-price]').forEach((b) => {
+          b.onclick = () => {
+            const prod = state.products.find((p) => p.id === b.dataset.applyPrice);
+            const np = Number(b.dataset.newPrice);
+            if (prod && np > 0) {
+              prod.price = np;
+              saveState();
+              render();
+              showToast(`Preço de ${prod.name} ajustado para ${fmtBRL(np)}!`, 'success');
+            }
+          };
+        });
+      }
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.onclick = () => { ui.activeTab = btn.dataset.tab; render(); };
+      });
+      document.getElementById('btn-quick-sale').onclick = openQuickSaleModal;
+      document.getElementById('btn-quick-expense').onclick = () => openTransactionModal('out');
+      document.getElementById('btn-settings-modal').onclick = openSettingsModal;
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('modal-root').onclick = (e) => {
+        if (e.target.id === 'modal-root') closeModal();
+      };
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      function initStandaloneTheme() {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const bodyStyle = getComputedStyle(document.body);
+        const hasHostTheme = Boolean(
+          rootStyle.getPropertyValue('--success').trim() ||
+          bodyStyle.getPropertyValue('--success').trim()
+        );
+        if (hasHostTheme) return;
+
+        const THEME_KEY = 'chapafacil_standalone_theme';
+        const btn = document.getElementById('btn-standalone-theme');
+        let current = 'dark';
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'light' || saved === 'dark') {
+            current = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            current = 'light';
+          }
+        } catch (e) { /* ignore */ }
+
+        const apply = (mode) => {
+          current = mode;
+          document.documentElement.setAttribute('data-standalone', mode);
+          if (btn) {
+            btn.classList.remove('hidden');
+            btn.textContent = mode === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+          }
+          try { localStorage.setItem(THEME_KEY, mode); } catch (e) { /* ignore */ }
+        };
+
+        apply(current);
+        if (btn) {
+          btn.onclick = () => apply(current === 'dark' ? 'light' : 'dark');
+        }
+      }
+
+      initStandaloneTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
